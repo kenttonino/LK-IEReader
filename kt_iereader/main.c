@@ -1,11 +1,13 @@
 #include <ncurses.h>
+#include <stdlib.h>
+#include "./box/box.h"
 
 int main() {
-  initscr();
-  printw("Welcome to kt-iereader program. \n");
-  refresh();
-  getch();
-  endwin();
+  // Cleanup the screen first.
+  system("clear");
+
+  // Initialize the parent box.
+  box_parent();
 
   return 0;
 }
