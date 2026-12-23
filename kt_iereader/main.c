@@ -7,6 +7,20 @@ int main() {
   system("clear");
 
   // Initialize the parent box.
+  initscr();
+  cbreak();
+  noecho();
+  curs_set(0);
+
+  // Add color for the border.
+  if (has_colors()) {
+    start_color();
+    use_default_colors();
+    init_pair(1, COLOR_GREEN, -1);
+  }
+  refresh();
+
+  // Initialize the parent box.
   box_parent();
 
   return 0;
