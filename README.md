@@ -14,6 +14,27 @@
 
 > - Also, this project [ncurses](https://en.wikipedia.org/wiki/Ncurses) library.
 
+```sh
+# Download the tarball codebase.
+curl -O https://ftp.gnu.org/pub/gnu/ncurses/ncurses-6.6.tar.gz
+
+# Extract the ncurses source code.
+tar -zxf ncurses-6.6
+
+# Configure the ncurses.
+cd ncurses-6.6
+./configure
+
+# Install ncurses.
+make
+sudo make install
+
+# You can locate the ncurses files and headers here.
+/usr/lib
+/usr/include
+/usr/bin
+```
+
 > - Below are the commands to run the program.
 
 ```sh
