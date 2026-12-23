@@ -1,6 +1,11 @@
-#include <stdio.h>
+#include <ncurses.h>
 
-int main(int argc, char** argv) {
-  printf("Hello world.");
+int main() {
+  initscr();
+  printw("Welcome to kt-iereader program. \n");
+  refresh();
+  getch();
+  endwin();
+
   return 0;
 }
