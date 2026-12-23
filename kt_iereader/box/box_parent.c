@@ -1,5 +1,6 @@
 #include <ncurses.h>
 #include <stdlib.h>
+#include "../types/types.h"
 
 void box_parent(void) {
   // Cleanup the screen first.
@@ -24,22 +25,26 @@ void box_parent(void) {
   getmaxyx(stdscr, max_y, max_x);
 
   // Specify the margin.
-  int margin_top = 2;
-  int margin_bottom = 2;
-  int margin_left = 4;
-  int margin_right = 4;
+  Margin *margin = malloc(sizeof(Margin));
+  margin->top = 2;
+  margin->bottom = 2;
+  margin->left = 4;
+  margin->right = 4;
 
   // Compute the windows height and width.
-  int win_w = max_x - (margin_left + margin_right);
-  int win_h = max_y - (margin_top + margin_bottom);
+  Dimension *dimension = malloc(sizeof(Dimension));
+  dimension->width = max_x - (margin->left + margin->right);
+  dimension->height = max_y - (margin->top + margin->bottom);
 
   // End the window if terminal is too small.
-  if (win_h < 3 || win_w < 3) {
+  if (dimension->height < 3 || dimension->width < 3) {
     endwin();
+    free(margin);
+    free(dimension);
     return;
   }
 
-  WINDOW *win = newwin(win_h, win_w, margin_top, margin_left);
+  WINDOW *win = newwin(dimension->height, dimension->width, margin->top, margin->left);
 
   // Add color on the border.
   wattron(win, COLOR_PAIR(1));
@@ -53,4 +58,7 @@ void box_parent(void) {
   getch();
   delwin(win);
   endwin();
+
+  free(margin);
+  free(dimension);
 }
