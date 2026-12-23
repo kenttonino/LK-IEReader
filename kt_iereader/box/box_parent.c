@@ -1,5 +1,7 @@
 #include <ncurses.h>
+#include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 #include "../types/types.h"
 
 void box_parent(void) {
@@ -35,8 +37,14 @@ void box_parent(void) {
   box(window, 0, 0);
   wattroff(window, COLOR_PAIR(1));
 
-  // Add text inside.
-  mvwprintw(window, 1, 2, "Hello, bordered box.");
+  // Show the project name and description.
+  char app_name[50] = "KT-IEReader";
+  char app_description[50] = "A Linux input event reader tool.";
+  int32_t window_width_half = dimension->width / 2;
+  wattron(window, COLOR_PAIR(2));
+  mvwprintw(window, 2, window_width_half - (strlen(app_name) / 2), "%s" , app_name);
+  wattroff(window, COLOR_PAIR(2));
+  mvwprintw(window, 4, window_width_half - (strlen(app_description) / 2), "%s", app_description);
   wrefresh(window);
 
   getch();

@@ -16,7 +16,8 @@ int main() {
   if (has_colors()) {
     start_color();
     use_default_colors();
-    init_pair(1, COLOR_GREEN, -1);
+    init_pair(1, COLOR_BLUE, COLOR_BLACK);
+    init_pair(2, COLOR_GREEN, COLOR_BLACK);
   }
   refresh();
 
