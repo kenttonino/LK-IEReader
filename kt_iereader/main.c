@@ -1,10 +1,21 @@
 #include <ncurses.h>
+#include <stdlib.h>
 
 int main() {
+  // Cleanup the screen first.
+  system("clear");
+
   initscr();
   cbreak();
   noecho();
   curs_set(0);
+
+  // Add color for the border.
+  if (has_colors()) {
+    start_color();
+    use_default_colors();
+    init_pair(1, COLOR_GREEN, -1);
+  }
   refresh();
 
   // Fetch the terminal dimensions.
@@ -29,8 +40,13 @@ int main() {
   }
 
   WINDOW *win = newwin(win_h, win_w, margin_top, margin_left);
-  box(win, 0, 0);
 
+  // Add color on the border.
+  wattron(win, COLOR_PAIR(1));
+  box(win, 0, 0);
+  wattroff(win, COLOR_PAIR(1));
+
+  // Add text inside.
   mvwprintw(win, 1, 2, "Hello, bordered box.");
   wrefresh(win);
 
